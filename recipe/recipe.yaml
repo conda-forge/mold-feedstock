@@ -1,0 +1,63 @@
+schema_version: 1
+
+context:
+  version: "3.0.0"
+
+package:
+  name: mold
+  version: ${{ version }}
+
+source:
+  url: https://github.com/rui314/mold/archive/v${{ version }}.tar.gz
+  sha256: 1dee837e227b0c3f2661def602ef8ddc0b889ae5b1d28c1ddec5f29e08e5ceb5
+
+build:
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('rust') }} >=1.95
+    - ${{ stdlib('c') }}
+    - cargo-auditable
+    - cargo-bundle-licenses
+    - pkgconf
+    - git
+  host:
+    - zlib
+    - zstd
+
+tests:
+  - requirements:
+      run:
+        - if: linux
+          then: bash
+    script:
+      - mold --version
+      - ld.mold --version
+      - if: linux
+        then: mold -run bash -c 'ld --version' | grep mold
+  - package_contents:
+      bin:
+        - mold
+        - ld.mold
+      files:
+        - libexec/mold/ld
+        - share/man/man1/mold.1
+        - share/man/man1/ld.mold.1
+        - if: linux
+          then: lib/mold/mold-wrapper.so
+
+about:
+  homepage: https://github.com/rui314/mold
+  license: MIT
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
+  summary: A Modern Linker
+
+extra:
+  recipe-maintainers:
+    - apmorton
+    - Hofer-Julian
