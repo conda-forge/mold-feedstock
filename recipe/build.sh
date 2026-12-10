@@ -7,6 +7,8 @@ export ZSTD_SYS_USE_PKG_CONFIG=1
 export PKG_CONFIG_ALLOW_CROSS=1
 export PKG_CONFIG_PATH="${PREFIX}/lib/pkgconfig"
 export PKG_CONFIG_LIBDIR="${PREFIX}/lib/pkgconfig"
+# libz-sys also probes with the C compiler, without pkg-config's -L flags.
+export LIBRARY_PATH="${PREFIX}/lib${LIBRARY_PATH:+:${LIBRARY_PATH}}"
 
 cargo auditable build --release --locked --package mold-cli
 cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
