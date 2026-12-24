@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "3.0.0"
+  version: "3.1.0"
 
 package:
   name: mold
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://github.com/rui314/mold/archive/v${{ version }}.tar.gz
-  sha256: 1dee837e227b0c3f2661def602ef8ddc0b889ae5b1d28c1ddec5f29e08e5ceb5
+  sha256: 316190e9f5cb3d022f530fd745da2f969d6fcbdc922c7fbd25416f0e608fb399
 
 build:
-  number: 1
+  number: 0
   skip: win
 
 requirements:
