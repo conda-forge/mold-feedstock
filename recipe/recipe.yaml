@@ -25,7 +25,6 @@ requirements:
     - pkgconf
     - git
   host:
-    - zlib
     - zstd
 
 tests:
@@ -36,18 +35,20 @@ tests:
     script:
       - mold --version
       - ld.mold --version
+      - ld64.mold -v
       - if: linux
         then: mold -run bash -c 'ld --version' | grep mold
   - package_contents:
       bin:
         - mold
         - ld.mold
+        - ld64.mold
+        - mold-link
+        - mold-lib
       files:
         - libexec/mold/ld
         - share/man/man1/mold.1
         - share/man/man1/ld.mold.1
-        - if: linux
-          then: lib/mold/mold-wrapper.so
 
 about:
   homepage: https://github.com/rui314/mold
